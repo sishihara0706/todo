@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOアプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 TODOアプリ</h1>
+        </header>
+
+        <div class="add-task-section">
+            <h2>新しいタスクを追加</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">タスク名 <span class="required">*</span></label>
+                    <input type="text" id="taskTitle" required placeholder="例: 買い物に行く">
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">説明</label>
+                    <textarea id="taskDescription" rows="3" placeholder="タスクの詳細（任意）"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskCategory">カテゴリ</label>
+                        <select id="taskCategory">
+                            <option value="仕事">仕事</option>
+                            <option value="個人">個人</option>
+                            <option value="買い物">買い物</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">優先度</label>
+                        <select id="taskPriority">
+                            <option value="低">低</option>
+                            <option value="中" selected>中</option>
+                            <option value="高">高</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDueDate">期限</label>
+                        <input type="datetime-local" id="taskDueDate">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span id="formButtonText">タスクを追加</span>
+                </button>
+                <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display: none;">
+                    キャンセル
+                </button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <h2>フィルター</h2>
+            <div class="filter-controls">
+                <select id="filterCategory">
+                    <option value="all">全てのカテゴリ</option>
+                    <option value="仕事">仕事</option>
+                    <option value="個人">個人</option>
+                    <option value="買い物">買い物</option>
+                    <option value="その他">その他</option>
+                </select>
+
+                <select id="filterPriority">
+                    <option value="all">全ての優先度</option>
+                    <option value="高">高</option>
+                    <option value="中">中</option>
+                    <option value="低">低</option>
+                </select>
+
+                <select id="filterStatus">
+                    <option value="all">全てのステータス</option>
+                    <option value="active">未完了</option>
+                    <option value="completed">完了</option>
+                </select>
+
+                <button id="clearFilters" class="btn btn-secondary">フィルターをクリア</button>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <div class="tasks-header">
+                <h2>タスク一覧</h2>
+                <div class="task-stats">
+                    <span id="taskCount">0 件のタスク</span>
+                </div>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <!-- タスクがここに動的に追加されます -->
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <p>タスクがありません。新しいタスクを追加してください。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
